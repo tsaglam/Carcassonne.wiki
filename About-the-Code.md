@@ -21,7 +21,10 @@ Note that mouse and key listeners in Swing might be considered controller code, 
 ### Controller State Machine
 As previously mentioned, the `MainController` handles the requests made by the UI. However, depending on the state of the game these requests might need to be handled differently. Sometimes they even might need to be ignored. Therefore, I model the state of the controller with the **state pattern**. Thus, the `control.state` package contains the different states. This game state could be considered information that should be part of the model. However, as it directly affects how the controller acts, it is better designed as part of the controller component.
 
-TODO: Illustration of the states.
+<p align="center"> 
+	<img alt="controller state machine diagram" src="https://app.lucidchart.com/publicSegments/view/f6e7ebe0-03cc-490d-acda-3d92bc3de037/image.png" width="500">
+</p>
+TODO: Better illustration of the states.
 
 ## Package Guide
 
