@@ -1,5 +1,6 @@
 ## Design Decisions
-TODO Java, Swing, Hardcoded vs. algorithms
+This project is implemented in pure Java, the UI is implemented with [Swing](https://docs.oracle.com/en/java/javase/11/docs/api/java.desktop/javax/swing/package-summary.html). There are no external dependencies or APIs used in this project since this is a hobby project where I wanted to build everything from the ground up. Since I develop mostly on macOS, the UI looks best on that operating system. However, I am also optimizing a bit for Windows 10.
+
 ## Architecture
 The architecture of this project follows the model-view-controller pattern, with a state machine in the controller component.
 ### MVC
@@ -25,6 +26,23 @@ As previously mentioned, the `MainController` handles the requests made by the U
 <p align="center"> 
 	<img alt="controller state machine diagram" src="https://app.lucidchart.com/publicSegments/view/1f3a44a3-8142-4ede-912e-b765c1e8ba1d/image.png" width="750">
 </p>
+
+### Tile Encoding: Hardcoding vs. Algorithmic Calculations
+Early on I considered how much information I wanted to hardcode into the game. Hardcoding all the information in a static data structure seemed not that elegant to me, that's why I decided to hard code as little information as possible into the game. I supply a very simple terrain structure for each tile and how often it is used in a default tile stack. Everything else is derived algorithmically.
+
+<p align="center"> 
+	<img alt="tile terrain information encoding" src="https://app.lucidchart.com/publicSegments/view/81a0dd11-fb90-44cd-820f-a6ee663fd3f1/image.png" width="750">
+</p>
+
+See the example in the figure above. As for every tile, it is divided into 9 tile zones. For each zone, a terrain type (`CASTLE`, `ROAD`, `MONASTERY`, `FIELDS`, or `OTHER`) is encoded. This specific tile occurs 3 times in the default stack. This means the only information that is hardcoded for this tile is one integer and 9 enumerals.
+
+From this information we algorithmically derive:
+* meeple placement spots
+* emblems on castle tiles
+* if tiles can be placed next to each other
+* multi-tile grid patterns (castle structures, road networks and fields)
+* tile rotation
+
 
 ## Package Guide
 In the following I will discuss the main packages in detail, to give an overview on how the project is further structured.
