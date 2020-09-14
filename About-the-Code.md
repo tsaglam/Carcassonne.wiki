@@ -39,8 +39,8 @@ See the example in the figure above. As for every tile, it is divided into 9 til
 From this information we algorithmically derive:
 * meeple placement spots
 * emblems on castle tiles
-* if tiles can be placed next to each other
-* multi-tile grid patterns (castle structures, road networks and fields)
+* whether tiles can be placed next to each other
+* multi-tile grid patterns (castle structures, road networks, and fields)
 * tile rotation
 
 
