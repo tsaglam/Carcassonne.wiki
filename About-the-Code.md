@@ -27,9 +27,9 @@ Note that mouse and key listeners in Swing might be considered controller code, 
 ### Controller State Machine
 As previously mentioned, the `MainController` handles the requests made by the UI. However, depending on the state of the game these requests might need to be handled differently. Sometimes they even might need to be ignored. Therefore, I model the state of the controller with the **state pattern**. Thus, the `control.state` package contains the different states:
 * **Idle**: No round is started. This is the start-up state.
-* **Placing**: A player is placing a tile.
-* **Manning**: A player is placing a meeple on his placed tile.
-* **Game Over**: The game is over and the game statistics are shown.
+* **Placing**: A player is in the process of placing a tile.
+* **Manning**: A player is in the process of placing a meeple on his placed tile.
+* **Game Over**: The game is over (aborted or ended) and the game statistics are shown.
 
 The `MainController` tracks one of these states as the current one and delegates all requests to that controller state. Some requests that are delegated will lead to state changes. These state transitions are depicted in the following diagram:
 
@@ -37,7 +37,7 @@ The `MainController` tracks one of these states as the current one and delegates
 	<img alt="controller state machine diagram" src="https://app.lucidchart.com/publicSegments/view/1f3a44a3-8142-4ede-912e-b765c1e8ba1d/image.png" width="700">
 </p>
 
-### Tile Encoding: Hardcoding vs. Algorithmic Calculations
+## Tile Encoding: Hardcoding vs. Algorithmic Calculations
 Early on I considered how much information I wanted to hardcode into the game. Hardcoding all the information in a static data structure seemed not that elegant to me, that's why I decided to hard code as little information as possible into the game. I supply a very simple terrain structure for each tile and how often it is used in a default tile stack. Everything else is derived algorithmically.
 
 <p align="center"> 
