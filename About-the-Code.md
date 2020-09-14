@@ -20,11 +20,21 @@ Following the brief summary of the MVC pattern by [Dhruv Gairola](https://stacko
 
 Note that mouse and key listeners in Swing might be considered controller code, but in this project, they reside in the `view` packages as I find it more convenient that way.
 
+<p align="center"> 
+	<img alt="mvc component interaction" src="https://app.lucidchart.com/publicSegments/view/60ba8ca4-f508-4528-98af-2e48db3f7edb/image.png" width="950">
+</p>
+
 ### Controller State Machine
-As previously mentioned, the `MainController` handles the requests made by the UI. However, depending on the state of the game these requests might need to be handled differently. Sometimes they even might need to be ignored. Therefore, I model the state of the controller with the **state pattern**. Thus, the `control.state` package contains the different states. As a consequence, the `MainController` delegates all requests to the current controller state.
+As previously mentioned, the `MainController` handles the requests made by the UI. However, depending on the state of the game these requests might need to be handled differently. Sometimes they even might need to be ignored. Therefore, I model the state of the controller with the **state pattern**. Thus, the `control.state` package contains the different states:
+* **Idle**: No round is started. This is the start-up state.
+* **Placing**: A player is placing a tile.
+* **Manning**: A player is placing a meeple on his placed tile.
+* **Game Over**: The game is over and the game statistics are shown.
+
+The `MainController` tracks one of these states as the current one and delegates all requests to that controller state. Some requests that are delegated will lead to state changes. These state transitions are depicted in the following diagram:
 
 <p align="center"> 
-	<img alt="controller state machine diagram" src="https://app.lucidchart.com/publicSegments/view/1f3a44a3-8142-4ede-912e-b765c1e8ba1d/image.png" width="750">
+	<img alt="controller state machine diagram" src="https://app.lucidchart.com/publicSegments/view/1f3a44a3-8142-4ede-912e-b765c1e8ba1d/image.png" width="700">
 </p>
 
 ### Tile Encoding: Hardcoding vs. Algorithmic Calculations
