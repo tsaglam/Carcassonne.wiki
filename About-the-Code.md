@@ -14,14 +14,14 @@ Following the brief summary of the MVC pattern by [Dhruv Gairola](https://stacko
 
 3. **The controller may also ask the view to change:** Some requests, such as placing a tile will lead to changes to the UI. This also includes resetting the UI between rounds.
 
-4. **The model notifies the view when its state has changed:** In this project, this mainly concerns setting changes such as changed names or player colors. To achieve this, a lightweight **observer pattern** is used.
+4. **The model notifies the view when its state has changed:** In this project, this mainly concerns setting changes such as changed names or player colors. To achieve this, a lightweight **observer pattern** is used. However, this is realized through the settings class which is realized as a central component that is separate from the model.
 
 5. **The view asks the model for state:** This happens when the view is notified on changes of if the `MainController` passed model elements as results of requests.
 
-Note that mouse and key listeners in Swing might be considered controller code, but in this project, they reside in the `view` packages as I find it more convenient that way.
+Note that the mouse and key listeners in Swing might be considered controller code. However, in this project, they reside in the `view` packages as it is more convenient to group them with the correlating UI components.
 
 <p align="center"> 
-	<img alt="mvc component interaction" src="https://app.lucidchart.com/publicSegments/view/60ba8ca4-f508-4528-98af-2e48db3f7edb/image.png" width="950">
+	<img alt="mvc component interaction" src="https://app.lucidchart.com/publicSegments/view/3b382c15-817b-40f3-95d5-e5b0a670d453/image.png" width="1000">
 </p>
 
 ### Controller State Machine
