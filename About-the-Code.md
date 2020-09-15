@@ -4,9 +4,7 @@ This project is implemented in pure Java, the UI is implemented with [Swing](htt
 ## Architecture
 The architecture of this project follows the model-view-controller pattern, with a state machine in the controller component.
 ### MVC
-This project follows the model-view-controller pattern. The three components of this pattern are reflected in the package structure: [`model`](https://github.com/tsaglam/Carcassonne/tree/master/src/main/java/carcassonne/model), [`view`](https://github.com/tsaglam/Carcassonne/tree/master/src/main/java/carcassonne/view), and [`control`](https://github.com/tsaglam/Carcassonne/tree/master/src/main/java/carcassonne/control). There are two additional packages, that are not strictly related to one of the three components: [`settings`](https://github.com/tsaglam/Carcassonne/tree/master/src/main/java/carcassonne/settings), which contains all classes related to the in-game settings mechanism, and [`util`](https://github.com/tsaglam/Carcassonne/tree/master/src/main/java/carcassonne/util), which contains utility classes.
-
-Following the brief summary of the MVC pattern by [Dhruv Gairola](https://stackoverflow.com/a/5217977), we can explain the control flow in this project as follows:
+This project follows the model-view-controller pattern. With the summary of the MVC pattern by [Dhruv Gairola](https://stackoverflow.com/a/5217977) in mind, we can explain the control flow in this project as follows:
 
 1. **The users interact with the view:** In this project, the users are the players that interact with the Carcassonne UI which consists of the `MainGUI` and other UI classes, such as the `PreviewUI` and the `PlacementUI`. The players place tiles and meeples on the grid. This interaction is relayed to the `MainController` as requests. 
 
@@ -16,7 +14,7 @@ Following the brief summary of the MVC pattern by [Dhruv Gairola](https://stacko
 
 4. **The model notifies the view when its state has changed:** In this project, this mainly concerns setting changes such as changed names or player colors. To achieve this, a lightweight **observer pattern** is used. However, this is realized through the settings class which is realized as a central component that is separate from the model.
 
-5. **The view asks the model for state:** This happens when the view is notified on changes of if the `MainController` passed model elements as results of requests.
+5. **The view asks the model for the state:** This happens when the view is notified on changes of if the `MainController` passed model elements as results of requests.
 
 Note that the mouse and key listeners in Swing might be considered controller code. However, in this project, they reside in the `view` packages as it is more convenient to group them with the correlating UI components.
 
@@ -46,19 +44,25 @@ Early on I considered how much information I wanted to hardcode into the game. H
 
 See the example in the figure above. As for every tile, it is divided into 9 tile zones. For each zone, a terrain type (`CASTLE`, `ROAD`, `MONASTERY`, `FIELDS`, or `OTHER`) is encoded. This specific tile occurs 3 times in the default stack. This means the only information that is hardcoded for this tile is one integer and 9 enumerals.
 
-From this information we algorithmically derive:
-* meeple placement spots
-* emblems on castle tiles
-* whether tiles can be placed next to each other
-* multi-tile grid patterns (castle structures, road networks, and fields)
-* tile rotation
+From this terrain information we derive all other required information. This includes the checks for the rules and gameplax constraints. For example:
+* **Meeple spots**:  On which zones of a tile meeple can be placed depends on the terrain of the zones
+* **Emblems**: Whether a tile has a emblem is based on how many zones on a tile have castle terrain
+* **Tile rotation**: The terrain information of a rotated tile is calculated from the original terrain information
+* **Tile placement**: Whether a tile can be placed depends on the terrain of the interfacing zones of the tile to place and the neighboring tiles of the grid spot
+* **Multi-tile grid patterns**: These grid patterns, such as castle structures, road networks, and fields, are built recursively based on the tiles on the grid and the correlating terrain information
+	* **Inter-tile connections**: Whether two zones on a tile are connected (e.g. does the road in the example above connect from the west to the east?) is crucial for grid patterns, especially for field connections it is not trivial to derive that information from the terrain information
+* **Meeple placement**: Whether a meeple can be placed depends on the meeple spots and if the spot is part of a occupied grid pattern
 
 
 ## Package Guide
-In the following I will discuss the main packages in detail, to give an overview on how the project is further structured.
+The three MVC components are reflected in the package structure: [`model`](https://github.com/tsaglam/Carcassonne/tree/master/src/main/java/carcassonne/model), [`view`](https://github.com/tsaglam/Carcassonne/tree/master/src/main/java/carcassonne/view), and [`control`](https://github.com/tsaglam/Carcassonne/tree/master/src/main/java/carcassonne/control). There are two additional packages, that are not strictly related to one of the three components: [`settings`](https://github.com/tsaglam/Carcassonne/tree/master/src/main/java/carcassonne/settings), which contains all classes related to the in-game settings mechanism, and [`util`](https://github.com/tsaglam/Carcassonne/tree/master/src/main/java/carcassonne/util), which contains utility classes. In the following, we explain these packages in greater detail.
 ### UI
 TODO
 ### Model
 TODO
 ### Control
+As previously mentioned, the `control` package has only one subpackage, named `states` which contains the abstract super class for the concrete states and the concrete states themselves.
+### Util
+TODO
+### Settings
 TODO
