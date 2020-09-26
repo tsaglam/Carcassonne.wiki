@@ -1,5 +1,6 @@
 Carcassonne is a tile-based board game in a medieval setting created by [Klaus-Jürgen Wrede](https://www.kjwrede.de/) and published by [Hans im Glück](https://www.hans-im-glueck.de/en/verlag.html).
 The official rules can be found here: [Part 1](https://images.zmangames.com/filer_public/d5/20/d5208d61-8583-478b-a06d-b49fc9cd7aaa/zm7810_carcassonne_rules.pdf), [Part 2](https://images.zmangames.com/filer_public/14/af/14af825c-9879-42b8-851d-35ce41df7767/carcassonne-supplement.pdf).
+The board game is named after the medieval fortified town of Carcassonne in southern France, famed for its city walls. A new edition, with updated artwork on the tiles and the box, was released in 2014. However, many people, including myself, prefer the original design as seen below.
 
 <p align="center"> 
 	<img alt="carcassonne tiles and yellow meeple" src="https://user-images.githubusercontent.com/4396919/94332493-0c242100-ffd6-11ea-80fd-be301e733ef0.jpg" width="500">
