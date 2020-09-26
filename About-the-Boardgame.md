@@ -5,8 +5,8 @@ The official rules can be found here: [Part 1](https://images.zmangames.com/file
 	<img alt="carcassonne tiles and yellow meeple" src="https://user-images.githubusercontent.com/4396919/94332493-0c242100-ffd6-11ea-80fd-be301e733ef0.jpg" width="500">
 </p>
 
-### How to Play
-**For a very brief 3-minute introduction you can watch [this great video](https://www.youtube.com/watch?v=-74FYj21JVg)!**
+## How to Play
+*For a very brief 3-minute introduction you can watch [this great video](https://www.youtube.com/watch?v=-74FYj21JVg)!*
 
 The Carcassone board forms a medieval landscape with castles, roads, and more built by the players as the game progresses. The game starts with a single terrain tile face up and 71 others shuffled face down in the tile stack for the players to draw from. On each turn, a player draws a new tile and places it adjacent to tiles that are already placed on the board. The new tile must be placed in a way that extends features on all the tiles it touches: roads must connect to roads, fields to fields, and cities to cities.
 
@@ -19,6 +19,6 @@ If a feature (not including fields) is finished during the game, it scores the p
 | City | 2 points per tile + 2 per emblem | 1 point per tile + 1 per emblem |
 | Road | 1 point per tile | 1 point per tile |
 | Monastery | 9 points (1 tile + 8 surrounding tiles) | 1 point + 1 per surrounding tile |
-| Fields | **not scored during the game** | 3 points for each completed city bordering the field |
+| Fields | *not scored during the game* | 3 points for each completed city bordering the field |
 
 The game ends when the last tile has been placed. At that time, all unfinished features (including fields) score points for the players with the most meeples on them. The player with the most points wins the game.
