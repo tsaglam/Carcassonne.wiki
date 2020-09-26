@@ -1,4 +1,3 @@
-## The Game
 Carcassonne is a tile-based board game in a medieval setting created by [Klaus-Jürgen Wrede](https://www.kjwrede.de/) and published by [Hans im Glück](https://www.hans-im-glueck.de/en/verlag.html).
 The official rules can be found here: [Part 1](https://images.zmangames.com/filer_public/d5/20/d5208d61-8583-478b-a06d-b49fc9cd7aaa/zm7810_carcassonne_rules.pdf), [Part 2](https://images.zmangames.com/filer_public/14/af/14af825c-9879-42b8-851d-35ce41df7767/carcassonne-supplement.pdf).
 
@@ -6,7 +5,7 @@ The official rules can be found here: [Part 1](https://images.zmangames.com/file
 	<img alt="carcassonne tiles and yellow meeple" src="https://user-images.githubusercontent.com/4396919/94332493-0c242100-ffd6-11ea-80fd-be301e733ef0.jpg" width="500">
 </p>
 
-## How to Play
+### How to Play
 **For a very brief 3-minute introduction you can watch [this great video](https://www.youtube.com/watch?v=-74FYj21JVg)!**
 
 The Carcassone board forms a medieval landscape with castles, roads, and more built by the players as the game progresses. The game starts with a single terrain tile face up and 71 others shuffled face down in the tile stack for the players to draw from. On each turn, a player draws a new tile and places it adjacent to tiles that are already placed on the board. The new tile must be placed in a way that extends features on all the tiles it touches: roads must connect to roads, fields to fields, and cities to cities.
