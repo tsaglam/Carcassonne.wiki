@@ -9,5 +9,5 @@ This project implements Carcassonne as an open-source platform-independent compu
 ### Customization Options
 **TODO**
 
-### Control Scheme
+### Key Bindings
 **TODO**
