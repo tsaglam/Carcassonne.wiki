@@ -1,8 +1,9 @@
 ## Design Decisions
-This project is implemented in pure Java, the UI is implemented with [Swing](https://docs.oracle.com/en/java/javase/11/docs/api/java.desktop/javax/swing/package-summary.html). There are no external dependencies or APIs used in this project since this is a hobby project where I wanted to build everything from the ground up. Since I develop mostly on macOS, the UI looks best on that operating system. However, I am also optimizing a bit for Windows 10.
+This project is implemented in pure Java, the UI is implemented with [Swing](https://docs.oracle.com/en/java/javase/11/docs/api/java.desktop/javax/swing/package-summary.html). There are no external dependencies or APIs used in this project since this is a hobby project where I wanted to build everything from the ground up. Since I develop mostly on macOS, the UI looks best on that operating system. However, I am also optimizing a bit for Windows 10. The game is designed to be used with a mouse/touchpad and a keyboard. It has not been tested for touchscreen usage.
 
 ## Architecture
 The architecture of this project follows the model-view-controller pattern, with a state machine in the controller component.
+I wanted to build a project that has a clean structure, from the high-level architecture down to the code. Subsequentially code quality and documentation are very important to me.
 ### MVC
 This project follows the model-view-controller pattern. With the summary of the MVC pattern by [Dhruv Gairola](https://stackoverflow.com/a/5217977) in mind, we can explain the control flow in this project as follows:
 
@@ -44,15 +45,15 @@ Early on I considered how much information I wanted to hardcode into the game. H
 
 See the example in the figure above. As for every tile, it is divided into 9 tile zones. For each zone, a terrain type (`CASTLE`, `ROAD`, `MONASTERY`, `FIELDS`, or `OTHER`) is encoded. This specific tile occurs 3 times in the default stack. This means the only information that is hardcoded for this tile is one integer and 9 enumerals.
 
-From this terrain information we derive all other required information. This includes the checks for the rules and gameplax constraints. For example:
+From this terrain information, we derive all other required information. This includes the checks for the rules and gameplay constraints. For example:
 
 * **Meeple spots**:  On which zones of a tile meeple can be placed depends on the terrain of the zones
-* **Emblems**: Whether a tile has a emblem is based on how many zones on a tile have castle terrain
+* **Emblems**: Whether a tile has an emblem is based on how many zones ,on a tile have castle terrain
 * **Tile rotation**: The terrain information of a rotated tile is calculated from the original terrain information
 * **Tile placement**: Whether a tile can be placed depends on the terrain of the interfacing zones of the tile to place and the neighboring tiles of the grid spot
 * **Multi-tile grid patterns**: These grid patterns, such as castle structures, road networks, and fields, are built recursively based on the tiles on the grid and the correlating terrain information
 	* **Inter-tile connections**: Whether two zones on a tile are connected (e.g. does the road in the example above connect from the west to the east?) is crucial for grid patterns, especially for field connections it is not trivial to derive that information from the terrain information
-* **Meeple placement**: Whether a meeple can be placed depends on the meeple spots and if the spot is part of a occupied grid pattern
+* **Meeple placement**: Whether a meeple can be placed depends on the meeple spots and if the spot is part of an occupied grid pattern
 
 
 ## Package Guide
@@ -63,18 +64,18 @@ The `model` package contains three subpackages:
 * `grid` contains the grid data structures and the types for the different multi-tile grid patterns.
 * `terrain` contains the types regarding the terrain representation as discussed earlier in the tile encoding section. This includes the potential spots for meeple placement.
 * `tile` contains the tile representation and tile-related tiles like the tile stack and tile distribution type.
-Aditionally, the `model` package directly contains the three high-level model types:`Round`, `Player`, and `Meeple`.
+Additionally, the `model` package directly contains the three high-level model types: `Round`, `Player`, and `Meeple`.
 ### View
 The `view` package contains five subpackages:
 
 * `main` contains everything regarding the main UI except the menu bar. The main UI depicts the grid and the meeples in a zoomable and scrollable view.
 * `menubar` contains the types for the menu bar and its menus
-* `secondary` contains the small sub UIs for roating tiles and placing meeples, which are still essential for the gameplay
+* `secondary` contains the small sub UIs for rotating tiles and placing meeples, which are still essential for the gameplay
 * `tertiary` contains all other, non-essential, UI classes like the tile distribution UI, the post-game statistics UI, and the player settings UI
-* `util` contains a variaty of UI utility classes
+* `util` contains a variety of UI utility classes
 ### Control
 As previously mentioned, the `control` package has only one subpackage, named `states` which contains the abstract super class for the concrete states and the concrete states themselves.
 ### Util
-The `util` package contains utility classes regarding image manipulationa and performance that are somewhat disconnected from the MVC package structure.
+The `util` package contains utility classes regarding image manipulation and performance that are somewhat disconnected from the MVC package structure.
 ### Settings
 The `settings` package contains the game settings, which is a central component of the system that is used by all other components.
