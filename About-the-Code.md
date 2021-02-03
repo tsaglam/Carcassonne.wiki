@@ -1,5 +1,5 @@
 ## Design Decisions
-This project is implemented in pure Java, the UI is implemented with [Swing](https://docs.oracle.com/en/java/javase/11/docs/api/java.desktop/javax/swing/package-summary.html). There are no external dependencies or APIs used in this project since this is a hobby project where I wanted to build everything from the ground up. Since I develop mostly on macOS, the UI looks best on that operating system. However, I am also optimizing a bit for Windows 10. The game is designed to be used with a mouse/touchpad and a keyboard. It has not been tested for touchscreen usage.
+This project is implemented in pure Java, the UI is implemented with [Swing](https://docs.oracle.com/en/java/javase/11/docs/api/java.desktop/javax/swing/package-summary.html). There are no external dependencies or APIs used in this project since this is a hobby project where I wanted to build everything from the ground up. Since I develop mostly on macOS, the UI looks best on that operating system. However, I am also optimizing a bit for Windows 10. The game is designed to be used with a mouse/touchpad and a keyboard. It has not been tested for touchscreen usage. The game supports resolutions up to 4k, with HighDPI being supported.
 
 ## Architecture
 The architecture of this project follows the model-view-controller pattern, with a state machine in the controller component.
