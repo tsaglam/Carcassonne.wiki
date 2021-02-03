@@ -15,3 +15,7 @@ The remainder of the wiki is structured as follows:
 3. **[About the Code](https://github.com/tsaglam/Carcassonne/wiki/About-the-Code)** discusses the architecture and design decisions of this project. <br> (_read if you are interested in my code_)
 
 4. **[FAQ](https://github.com/tsaglam/Carcassonne/wiki/FAQ)** tries to answers questions that I received over time. <br> (_read if you have specific questions_)
+
+<p align="center"> 
+	<img alt="carcassonne tabletop" src="https://user-images.githubusercontent.com/4396919/89123557-a2553280-d4d0-11ea-81f4-3a9321506422.png" width="1000">
+</p>
