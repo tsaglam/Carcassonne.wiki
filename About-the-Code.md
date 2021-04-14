@@ -5,7 +5,7 @@ This project is implemented in pure Java, the UI is implemented with [Swing](htt
 The architecture of this project follows the model-view-controller pattern, with a state machine in the controller component.
 I wanted to build a project that has a clean structure, from the high-level architecture down to the code. Subsequentially code quality and documentation are very important to me.
 ### MVC
-This project follows the model-view-controller pattern. With the summary of the MVC pattern by [Dhruv Gairola](https://stackoverflow.com/a/5217977) in mind, we can explain the control flow in this project as follows:
+This project follows the model-view-controller pattern. With this very concise summary of the MVC pattern by [Dhruv Gairola](https://stackoverflow.com/a/5217977) in mind, we can explain the control flow in this project as follows:
 
 1. **The users interact with the view:** In this project, the users are the players that interact with the Carcassonne UI which consists of the `MainGUI` and other UI classes, such as the `PreviewUI` and the `PlacementUI`. The players place tiles and meeples on the grid. This interaction is relayed to the `MainController` as requests. 
 
@@ -48,7 +48,7 @@ See the example in the figure above. As for every tile, it is divided into 9 til
 From this terrain information, we derive all other required information. This includes the checks for the rules and gameplay constraints. For example:
 
 * **Meeple spots**:  On which zones of a tile meeple can be placed depends on the terrain of the zones
-* **Emblems**: Whether a tile has an emblem is based on how many zones ,on a tile have castle terrain
+* **Emblems**: Whether a tile has an emblem is based on how many zones, on a tile have castle terrain
 * **Tile rotation**: The terrain information of a rotated tile is calculated from the original terrain information
 * **Tile placement**: Whether a tile can be placed depends on the terrain of the interfacing zones of the tile to place and the neighboring tiles of the grid spot
 * **Multi-tile grid patterns**: These grid patterns, such as castle structures, road networks, and fields, are built recursively based on the tiles on the grid and the correlating terrain information
@@ -74,7 +74,7 @@ The `view` package contains five subpackages:
 * `tertiary` contains all other, non-essential, UI classes like the tile distribution UI, the post-game statistics UI, and the player settings UI
 * `util` contains a variety of UI utility classes
 ### Control
-As previously mentioned, the `control` package has only one subpackage, named `states` which contains the abstract super class for the concrete states and the concrete states themselves.
+As previously mentioned, the `control` package has only one subpackage, named `states` which contains the abstract superclass for the concrete states and the concrete states themselves.
 ### Util
 The `util` package contains utility classes regarding image manipulation and performance that are somewhat disconnected from the MVC package structure.
 ### Settings
