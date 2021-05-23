@@ -16,6 +16,3 @@ In the meantime check the [upcoming features](https://github.com/tsaglam/Carcass
 ### Why Swing and not JavaFX?
 I started with Swing (in 2011 I think) and first encountered JavaFX much later. So naturally, I went with Swing.
 However, if I would start from scratch I would consider JavaFX. The reason for this is that for huge grid sizes (and I mean huge, like 70 * 70 = 4900 tile spots on the grid) the UI performance, specifically when zooming, drops since I am pushing Swing to its limits. It would be interesting to see if JavaFX fares any better. However, it is just not feasible to switch. Additionally, Swing will continue to receive further support, which is nice to hear.
-
-### Why not use a build tool like Maven or Gradle?
-Mainly because I do not have any dependencies to manage, everything I use is part of the standard Java API, including the UI, which is made with AWT/Swing. Nevertheless, a build tool probably would not hurt.
