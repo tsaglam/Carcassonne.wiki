@@ -2,7 +2,7 @@
 
 ### Why can't I execute the Jar?
 For example, when you encounter `Error: A JNI error has occurred, please check your installation and try again.`
-* Make sure you [download and install Java SE 11 or a newer version](https://www.oracle.com/de/java/technologies/javase-downloads.html).
+* Make sure you [download and install Java 17 or a newer version](https://www.oracle.com/de/java/technologies/javase-downloads.html).
 * If it still does not work, try to run it from Terminal (macOS) or cmd (Windows):
     1. Open Terminal/cmd
     2. type `java -jar your/path/Carcassonne.v1.6.jar` and press enter
