@@ -1,5 +1,5 @@
 <p align="center"> 
-	<img alt="carcassonne logo" src="https://raw.githubusercontent.com/tsaglam/Carcassonne/master/src/main/resources/splash%40200pct.png" width="500">
+	<img alt="carcassonne logo" src="https://raw.githubusercontent.com/tsaglam/Carcassonne/main/src/main/resources/splash%40200pct.png" width="500">
 </p>
 
 This is the wiki page of my Carcassonne implementation, a personal side project of mine that I infrequently work on whenever I have time available.
@@ -17,5 +17,5 @@ The remainder of the wiki is structured as follows:
 4. **[FAQ](https://github.com/tsaglam/Carcassonne/wiki/FAQ)** tries to answer questions that I received over time. <br> (_read if you have specific questions_)
 
 <p align="center"> 
-	<img alt="carcassonne tabletop" src="https://raw.githubusercontent.com/tsaglam/Carcassonne/master/preview.jpg" width="900">
+	<img alt="carcassonne tabletop" src="https://raw.githubusercontent.com/tsaglam/Carcassonne/main/preview.jpg" width="900">
 </p>
