@@ -9,7 +9,7 @@ The board game is named after the medieval fortified town of Carcassonne in sout
 ## How to Play
 *For a very brief 3-minute introduction, you can watch [this great video](https://www.youtube.com/watch?v=-74FYj21JVg)!*
 
-The Carcassone board forms a medieval landscape with castles, roads, and more built by the players as the game progresses. The game starts with a single terrain tile face up, and 71 others shuffled face down in the tile stack for the players to draw from. On each turn, a player draws a new tile and places it adjacent to tiles on the board. The new tile must be placed in a way that extends features on all the tiles it touches: roads must connect to roads, fields to fields, and cities to cities.
+The Carcassonne board forms a medieval landscape with castles, roads, and more built by the players as the game progresses. The game starts with a single terrain tile face up, and 71 others shuffled face down in the tile stack for the players to draw from. On each turn, a player draws a new tile and places it adjacent to tiles on the board. The new tile must be placed in a way that extends features on all the tiles it touches: roads must connect to roads, fields to fields, and cities to cities.
 
 After placing a new tile, the active player can place a meeple on his newly placed tile. He can claim features like castles, roads, monasteries, and fields. However, he must not claim any features of the tile that extend or connect features already claimed by another player. However, it is possible for separate terrain features by opposing players to become shared by placing a tile so that it connects the features. For example, two separate fields, claimed by two players, can connect into a single field by placing a tile in a gap between them.
 

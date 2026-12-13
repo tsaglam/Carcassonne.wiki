@@ -7,7 +7,7 @@ These are the differences when comparing this project's gameplay to the original
 * Emblems appear on slightly different tiles to give some incentive for larger castles.
 * New tiles that do not exist in the original board game were added.
 * "Cathedral" tiles are monasteries in castles, not some special tiles from an extension.
-* Customization options allow gameplay that is even further astray from the original
+* Customization options allow gameplay that is even further astray from the original.
 
 ### UI Overview
 - **Main UI:** The main UI shows both the tabletop, placed tiles, and meeples in a scrollable and zoomable view. Players can interact with the main UI to place tiles and meeples. The menu bar of the main UI contains three menus and some game stats. The _Game_ menu allows starting and aborting a new round, the _Options_ menu offers options for customizing the gameplay, and the _View_ menu allows zooming in and out. The game stats show the number of unplaced meeples for every player and the current score. Additionally, the game stats show the current size of the tile stack.
@@ -34,11 +34,11 @@ These are the differences when comparing this project's gameplay to the original
 
 ### Customization Options
 These options can be accessed in the _Options_ menu of the menu bar.
-- **Amount of players:** Determines how many players participate in the following new round (2-5 players).
+- **Number of players:** Determines how many players participate in the following new round (2-5 players).
 - **Meeple Placement Rules:** Players can customize the rules regarding placing meeples.
     - Disable specific meeple types to prevent placing meeples on fields, roads, castles, or monasteries.
     - Allow direct placement on own patterns, meaning placing a meeple directly on castles/fields/roads on which the player already placed a meeple.
-- **Players settings:** Enables changing the names and colors of the players.
+- **Player settings:** Enables changing the names and colors of the players.
 - **Grid Size:** Players can change the size of the grid. The grid can be seen as the tabletop, which constrains the placement of tiles. Large grids do not restrict the gameplay, while small grids allow special gameplay scenarios. How about a quick game on a 5x5 grid?
 <p align="center">
 <img width="695" alt="Screenshot 2021-02-03 at 09 49 50" src="https://user-images.githubusercontent.com/4396919/106743090-35a52700-661e-11eb-90e0-f3ca53713082.png">
@@ -52,7 +52,7 @@ These options can be accessed in the _Options_ menu of the menu bar.
 
 ### Key Bindings
 The following key bindings are available to make playing the game more convenient:
-* **Zooming:** Zooming functionality can be found in the view menu (step-less and large steps), but Zooming is also possible with the plus <kbd>+</kbd> and minus <kbd>-</kbd> keys (large steps) and through scrolling the mouse wheel while holding the <kbd>cmd</kbd>/<kbd>ctrl</kbd> key (small steps).
+* **Zooming:** Zooming functionality can be found in the view menu (step-less and large steps), but zooming is also possible with the plus <kbd>+</kbd> and minus <kbd>-</kbd> keys (large steps) and through scrolling the mouse wheel while holding the <kbd>cmd</kbd>/<kbd>ctrl</kbd> key (small steps).
 * **Centering the View:** The view can be centered by pressing the <kbd>cmd</kbd>/<kbd>ctrl</kbd> key.
 * **Rotating Tiles:** Tiles can be rotated with the <kbd>←</kbd> and <kbd>→</kbd> arrow keys.
 * **Selecting Tiles:** When playing with a hand of tiles, players can select tiles with the <kbd>↑</kbd> and <kbd>↓</kbd> arrow keys.

@@ -1,5 +1,5 @@
 ## Design Decisions
-This project is implemented in pure Java; the UI is implemented with [Swing](https://docs.oracle.com/en/java/javase/11/docs/api/java.desktop/javax/swing/package-summary.html). There are no external dependencies or APIs used in this project since this is a hobby project where I wanted to build everything from the ground up. Since I develop primarily on macOS, the UI looks best on that operating system. However, I am also optimizing a bit for Windows 10. The game is designed to be used with a mouse/touchpad and a keyboard. It has yet to be tested for touchscreen usage. The game supports resolutions up to 4k, with HighDPI being supported.
+This project is implemented in pure Java; the UI is implemented with [Swing](https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/javax/swing/package-summary.html). There are no external dependencies or APIs used in this project since this is a hobby project where I wanted to build everything from the ground up. Since I develop primarily on macOS, the UI looks best on that operating system. However, I am also optimizing a bit for Windows 10. The game is designed to be used with a mouse/touchpad and a keyboard. It has yet to be tested for touchscreen usage. The game supports resolutions up to 4k, with HighDPI being supported.
 
 ## Architecture
 The architecture of this project follows the model-view-controller pattern, with a state machine in the controller component.
@@ -15,7 +15,7 @@ This project follows the model-view-controller pattern. With this very concise s
 
 4. **The model notifies the view when its state has changed:** This project mainly concerns setting changes such as changed names or player colors. To achieve this, a lightweight **observer pattern** is used. However, this is realized through the settings class, which is a central component separate from the model.
 
-5. **The view asks the model for the state:** This happens when the view is notified on changes of if the `MainController` passed model elements as results of requests.
+5. **The view asks the model for the state:** This happens when the view is notified of changes or if the `MainController` passed model elements as results of requests.
 
 Note that the mouse and key listeners in Swing might be considered controller code. However, in this project, they reside in the `view` packages, as grouping them with the correlating UI components is more convenient.
 
@@ -57,24 +57,24 @@ From this terrain information, we derive all other required information. This in
 
 
 ## Package Guide
-The three MVC components are reflected in the package structure: [`model`](https://github.com/tsaglam/Carcassonne/tree/master/src/main/java/carcassonne/model), [`view`](https://github.com/tsaglam/Carcassonne/tree/master/src/main/java/carcassonne/view), and [`control`](https://github.com/tsaglam/Carcassonne/tree/master/src/main/java/carcassonne/control). Two additional packages are not strictly related to one of the three components: [`settings`](https://github.com/tsaglam/Carcassonne/tree/master/src/main/java/carcassonne/settings), which contains all classes associated with the in-game settings mechanism, and [`util`](https://github.com/tsaglam/Carcassonne/tree/master/src/main/java/carcassonne/util), which includes utility classes. In the following, we explain these packages in greater detail.
+The three MVC components are reflected in the package structure: [`model`](https://github.com/tsaglam/Carcassonne/tree/main/src/main/java/carcassonne/model), [`view`](https://github.com/tsaglam/Carcassonne/tree/main/src/main/java/carcassonne/view), and [`control`](https://github.com/tsaglam/Carcassonne/tree/main/src/main/java/carcassonne/control). Two additional packages are not strictly related to one of the three components: [`settings`](https://github.com/tsaglam/Carcassonne/tree/main/src/main/java/carcassonne/settings), which contains all classes associated with the in-game settings mechanism, and [`util`](https://github.com/tsaglam/Carcassonne/tree/main/src/main/java/carcassonne/util), which includes utility classes. In the following, we explain these packages in greater detail.
 ### Model
 The `model` package contains three sub-packages:
 
 * `grid` contains the grid data structures and the types for the different multi-tile grid patterns.
 * `terrain` contains the types regarding the terrain representation, as discussed earlier in the tile encoding section. This includes the potential spots for meeple placement.
-* `tile` contains the tile representation and tile-related tiles like the tile stack and tile distribution type.
+* `tile` contains the tile representation and tile-related types like the tile stack and tile distribution type.
 The `model` package also directly contains the three high-level model types: `Round`, `Player`, and `Meeple`.
 ### View
 The `view` package contains five sub-packages:
 
-* `Main` contains everything regarding the main UI except the menu bar. The main UI depicts the grid and the meeples in a zoomable and scrollable view.
+* `main` contains everything regarding the main UI except the menu bar. The main UI depicts the grid and the meeples in a zoomable and scrollable view.
 * `menubar` contains the types for the menu bar and its menus
 * `secondary` contains the small sub UIs for rotating tiles and placing meeples, which are still essential for the gameplay
 * `tertiary` contains all other, non-essential, UI classes like the tile distribution UI, the post-game statistics UI, and the player settings UI
 * `util` contains a variety of UI utility classes
 ### Control
-As previously mentioned, the `control` package has only one subpackage, named `states`, which contains the abstract superclass for the concrete states and the concrete states themselves.
+As previously mentioned, the `control` package has only one subpackage, named `state`, which contains the abstract superclass for the concrete states and the concrete states themselves.
 ### Util
 The `util` package contains utility classes regarding image manipulation and performance that are somewhat disconnected from the MVC package structure.
 ### Settings
