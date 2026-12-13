@@ -1,4 +1,4 @@
-This project implements Carcassonne as an open-source platform-independent computer game that supports up to five players simultaneously with a shared-screen multiplayer mode. It stays true to Carcassonne's original look and gameplay while making some changes, such as new tiles and minor tweaks to the emblems. It currently contains the complete main game, some tiles from extensions, and some completely new functionalities.
+This project implements Carcassonne as an open-source platform-independent computer game that supports up to five players simultaneously with a shared-screen multiplayer mode, where any player can also be controlled by the computer. It stays true to Carcassonne's original look and gameplay while making some changes, such as new tiles and minor tweaks to the emblems. It currently contains the complete main game, some tiles from extensions, and some completely new functionalities.
 
 ### Differences to the board game
 These are the differences when comparing this project's gameplay to the original board game:
@@ -39,6 +39,9 @@ These options can be accessed in the _Options_ menu of the menu bar.
     - Disable specific meeple types to prevent placing meeples on fields, roads, castles, or monasteries.
     - Allow direct placement on own patterns, meaning placing a meeple directly on castles/fields/roads on which the player already placed a meeple.
 - **Player settings:** Enables changing the names and colors of the players.
+- **AI Players:** Any player can be computer-controlled, so you can play against the computer or watch AI players compete with each other.
+    - **Difficulty:** Easy, Moderate, or Hard. Hard places farmers earlier, while Easy sometimes picks a weaker move at random.
+    - **AI Aesthetic:** Affects the shape in which AI players grow the landscape (Compass, Diamond, Round, or Rounded Square). The effect is most visible with only AI players and a bigger tile stack.
 - **Grid Size:** Players can change the size of the grid. The grid can be seen as the tabletop, which constrains the placement of tiles. Large grids do not restrict the gameplay, while small grids allow special gameplay scenarios. How about a quick game on a 5x5 grid?
 <p align="center">
 <img width="695" alt="Screenshot 2021-02-03 at 09 49 50" src="https://user-images.githubusercontent.com/4396919/106743090-35a52700-661e-11eb-90e0-f3ca53713082.png">

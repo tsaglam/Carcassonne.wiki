@@ -1,5 +1,5 @@
 ## Design Decisions
-This project is implemented in pure Java; the UI is implemented with [Swing](https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/javax/swing/package-summary.html). There are no external dependencies or APIs used in this project since this is a hobby project where I wanted to build everything from the ground up. Since I develop primarily on macOS, the UI looks best on that operating system. However, I am also optimizing a bit for Windows 10. The game is designed to be used with a mouse/touchpad and a keyboard. It has yet to be tested for touchscreen usage. The game supports resolutions up to 4k, with HighDPI being supported.
+This project is implemented in pure Java; the UI is implemented with [Swing](https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/javax/swing/package-summary.html). There are no external dependencies or APIs used in this project since this is a hobby project where I wanted to build everything from the ground up. Since I develop primarily on macOS, the UI looks best on that operating system. However, I am also optimizing a bit for Windows. The game is designed to be used with a mouse/touchpad and a keyboard. It has yet to be tested for touchscreen usage. The game supports resolutions up to 4k, with HighDPI being supported.
 
 ## Architecture
 The architecture of this project follows the model-view-controller pattern, with a state machine in the controller component.
@@ -7,7 +7,7 @@ I wanted to build a project with a clean structure, from the high-level architec
 ### MVC
 This project follows the model-view-controller pattern. With this very concise summary of the MVC pattern by [Dhruv Gairola](https://stackoverflow.com/a/5217977) in mind, we can explain the control flow in this project as follows:
 
-1. **The users interact with the view:** In this project, the users are the players that interact with the Carcassonne UI which consists of the `MainGUI` and other UI classes, such as the `PreviewUI` and the `PlacementUI`. The players place tiles and meeples on the grid. This interaction is relayed to the `MainController` as requested. 
+1. **The users interact with the view:** In this project, the users are the players that interact with the Carcassonne UI which consists of the `MainView` and other UI classes, such as the `TileView` and the `MeepleView`. The players place tiles and meeples on the grid. This interaction is relayed to the `MainController` as requested. 
 
 2. **The controller asks the model to change its state:** All requests to the `MainController` are executed on the model. The most important model classes are the `Grid`, the `TileStack`, and the `Round`. The `Grid` is the primary data structure and contains all the placed tiles. The `TileStack` contains all tiles that have yet to be placed. The `Round` manages the player information and keeps track of the turns.
 
@@ -20,7 +20,7 @@ This project follows the model-view-controller pattern. With this very concise s
 Note that the mouse and key listeners in Swing might be considered controller code. However, in this project, they reside in the `view` packages, as grouping them with the correlating UI components is more convenient.
 
 <p align="center"> 
-	<img alt="mvc component interaction" src="https://app.lucidchart.com/publicSegments/view/3b382c15-817b-40f3-95d5-e5b0a670d453/image.png" width="1000">
+	<img alt="mvc component interaction" src="images/mvc.drawio.svg" width="1000">
 </p>
 
 ### Controller State Machine
@@ -33,7 +33,7 @@ As previously mentioned, the `MainController` handles the UI's requests. However
 The `MainController` tracks one of these states as the current one and delegates all requests to that controller state. Some requests that are delegated will lead to state changes. These state transitions are depicted in the following diagram:
 
 <p align="center"> 
-	<img alt="controller state machine diagram" src="https://app.lucidchart.com/publicSegments/view/1f3a44a3-8142-4ede-912e-b765c1e8ba1d/image.png" width="700">
+	<img alt="controller state machine diagram" src="images/state-machine.drawio.svg" width="700">
 </p>
 
 ## Tile Encoding: Hardcoding vs. Algorithmic Calculations
@@ -59,8 +59,9 @@ From this terrain information, we derive all other required information. This in
 ## Package Guide
 The three MVC components are reflected in the package structure: [`model`](https://github.com/tsaglam/Carcassonne/tree/main/src/main/java/carcassonne/model), [`view`](https://github.com/tsaglam/Carcassonne/tree/main/src/main/java/carcassonne/view), and [`control`](https://github.com/tsaglam/Carcassonne/tree/main/src/main/java/carcassonne/control). Two additional packages are not strictly related to one of the three components: [`settings`](https://github.com/tsaglam/Carcassonne/tree/main/src/main/java/carcassonne/settings), which contains all classes associated with the in-game settings mechanism, and [`util`](https://github.com/tsaglam/Carcassonne/tree/main/src/main/java/carcassonne/util), which includes utility classes. In the following, we explain these packages in greater detail.
 ### Model
-The `model` package contains three sub-packages:
+The `model` package contains four sub-packages:
 
+* `ai` contains the rule-based AI that controls computer players, including its difficulty levels and the representation of possible moves.
 * `grid` contains the grid data structures and the types for the different multi-tile grid patterns.
 * `terrain` contains the types regarding the terrain representation, as discussed earlier in the tile encoding section. This includes the potential spots for meeple placement.
 * `tile` contains the tile representation and tile-related types like the tile stack and tile distribution type.
