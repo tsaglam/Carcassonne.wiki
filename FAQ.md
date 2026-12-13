@@ -2,12 +2,13 @@
 
 ### Why can't I execute the Jar?
 For example, when you encounter `Error: A JNI error has occurred, please check your installation and try again.`
-* Make sure you [download and install Java 17 or a newer version](https://www.oracle.com/de/java/technologies/javase-downloads.html).
+* Easiest fix: use the installer for your system from the [latest release](https://github.com/tsaglam/Carcassonne/releases/latest) instead. It brings its own Java, so no Java installation is needed.
+* Make sure you [download and install Java 25 or a newer version](https://www.oracle.com/de/java/technologies/javase-downloads.html).
 * If it still does not work, try to run it from Terminal (macOS) or cmd (Windows):
     1. Open Terminal/cmd
     2. type `java -jar your/path/Carcassonne.v1.6.jar` and press enter
     3. Make sure you use the actual path where the file is located on your computer or drag the file into the Terminal window 
-* If you still need help contacting me or opening up a new issue, I will help!
+* If you still need help, contact me or open a new issue!
 
 ### Why is there no online multiplayer mode?
 I want to add that feature sometime, but I don't know when I'll find the time.
